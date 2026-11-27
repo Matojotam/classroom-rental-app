@@ -1,6 +1,8 @@
 package se.lexicon;
 
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 
 // BookingRepository class implementing the UML diagram
@@ -101,13 +103,13 @@ public class BookingRepository {
      */
     public boolean checkConflict(int roomId, LocalDate date, LocalTime startTime, LocalTime endTime) throws Exception {
         String sql = "SELECT * FROM Booking " +
-                     "WHERE classroom_id = ? AND date = ? " +
-                     "AND (start_time < ? AND end_time > ?)";
+                "WHERE classroom_id = ? AND date = ? " +
+                "AND (start_time < ? AND end_time > ?)";
         try (PreparedStatement stmt = dbManager.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, roomId);
             stmt.setDate(2, Date.valueOf(date));
-            stmt.setTime(3, Time.valueOf(startTime));
-            stmt.setTime(4, Time.valueOf(endTime));
+            stmt.setTime(3, Time.valueOf(String.valueOf(startTime)));
+            stmt.setTime(4, Time.valueOf(String.valueOf(endTime)));
             ResultSet rs = stmt.executeQuery();
             return rs.next(); // Returns true if any conflicting booking exists
         }

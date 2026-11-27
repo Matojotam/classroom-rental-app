@@ -1,12 +1,15 @@
 package se.lexicon;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import se.lexicon.impl.BookingRepository;
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.*;
 
 // BookingSystem class implementing the UML diagram
 public class BookingSystem {
-    private final BookingRepository bookingRepository;
+    private final se.lexicon.impl.BookingRepository bookingRepository;
 
     /**
      * Constructor that initializes the booking system with a BookingRepository.
@@ -75,16 +78,13 @@ public class BookingSystem {
      * @throws Exception If an error occurs during the operation.
      */
     public boolean createBooking(Booking booking) throws Exception {
-        // Validate booking for conflicts
         if (booking.validate()) {
-            // Check for conflicts with existing bookings
             if (!bookingRepository.checkConflict(
                     booking.getClassroomId(),
                     booking.getDate(),
                     booking.getStartTime(),
                     booking.getEndTime()
             )) {
-                // Save the booking
                 int rowsAffected = bookingRepository.saveBooking(booking);
                 return rowsAffected > 0;
             }
