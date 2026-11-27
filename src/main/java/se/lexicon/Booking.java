@@ -4,16 +4,16 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Booking {
-    private int bookingId;
-    private int customerId;
-    private int classroomId;
-    private LocalDate date;
-    private LocalTime startTime;
-    private LocalTime endTime;
-    private String comments;
+    private final int bookingId;
+    private final int customerId;
+    private final int classroomId;
+    private final LocalDate date;
+    private final LocalTime startTime;
+    private final LocalTime endTime;
+    private final String comments;
 
-    // Constructor for database insertion
-    public Booking(int customerId, int classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, String comments) {
+    public Booking(int bookingId, int customerId, int classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, String comments) {
+        this.bookingId = bookingId;
         this.customerId = customerId;
         this.classroomId = classroomId;
         this.date = date;
@@ -22,17 +22,33 @@ public class Booking {
         this.comments = comments;
     }
 
-    public Booking(int bookingId, int customerId, int classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, String comments) {
-
+    public int getBookingId() {
+        return bookingId;
     }
 
-    // Getters for database operations
-    public int getCustomerId() { return customerId; }
-    public int getClassroomId() { return classroomId; }
-    public LocalDate getDate() { return date; }
-    public LocalTime getStartTime() { return startTime; }
-    public LocalTime getEndTime() { return endTime; }
-    public String getComments() { return comments; }
+    public int getCustomerId() {
+        return customerId;
+    }
+
+    public int getClassroomId() {
+        return classroomId;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public String getComments() {
+        return comments;
+    }
 
     public boolean validate() {
         // Implementation for validation

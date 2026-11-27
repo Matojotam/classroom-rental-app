@@ -3,10 +3,10 @@ package se.lexicon;
 import java.util.List;
 
 class Customer {
-    private int customerId;
-    private String name;
-    private CustomerType type;
-    private String contactInfo;
+    private final int customerId;
+    private final String name;
+    private final CustomerType type;
+    private final String contactInfo;
 
     public Customer(int customerId, String name, CustomerType type, String contactInfo) {
         this.customerId = customerId;

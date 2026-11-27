@@ -29,9 +29,9 @@ public class BookingRepository {
         try (PreparedStatement stmt = dbManager.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, booking.getCustomerId());
             stmt.setInt(2, booking.getClassroomId());
-            stmt.setDate(3, Date.valueOf(booking.getDate()));
-            stmt.setTime(4, Time.valueOf(booking.getStartTime()));
-            stmt.setTime(5, Time.valueOf(booking.getEndTime()));
+            stmt.setDate(3, java.sql.Date.valueOf(booking.getDate()));
+            stmt.setTime(4, java.sql.Time.valueOf(booking.getStartTime()));
+            stmt.setTime(5, java.sql.Time.valueOf(booking.getEndTime()));
             stmt.setString(6, booking.getComments());
             return stmt.executeUpdate();
         }
@@ -107,9 +107,9 @@ public class BookingRepository {
                 "AND (start_time < ? AND end_time > ?)";
         try (PreparedStatement stmt = dbManager.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, roomId);
-            stmt.setDate(2, Date.valueOf(date));
-            stmt.setTime(3, Time.valueOf(String.valueOf(startTime)));
-            stmt.setTime(4, Time.valueOf(String.valueOf(endTime)));
+            stmt.setDate(2, java.sql.Date.valueOf(date));
+            stmt.setTime(3, java.sql.Time.valueOf(startTime));
+            stmt.setTime(4, java.sql.Time.valueOf(endTime));
             ResultSet rs = stmt.executeQuery();
             return rs.next(); // Returns true if any conflicting booking exists
         }
