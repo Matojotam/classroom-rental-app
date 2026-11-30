@@ -2,7 +2,7 @@ package se.lexicon.model;
 
 import java.util.List;
 
-class Customer {
+public class Customer {
     private final int id;
     private final String name;
     private final CustomerType type;
