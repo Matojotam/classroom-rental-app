@@ -1,29 +1,28 @@
-package se.lexicon;
+package se.lexicon.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class Booking {
-    private final int bookingId;
+    private final int id;
     private final int customerId;
     private final int classroomId;
-    private final LocalDate date;
-    private final LocalTime startTime;
-    private final LocalTime endTime;
+    private final LocalDateTime startTime;
+    private final LocalDateTime endTime;
     private final String comments;
 
-    public Booking(int bookingId, int customerId, int classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, String comments) {
-        this.bookingId = bookingId;
+    public Booking(int id, int customerId, int classroomId, LocalDateTime startTime, LocalDateTime endTime, String comments) {
+        this.id = id;
         this.customerId = customerId;
         this.classroomId = classroomId;
-        this.date = date;
         this.startTime = startTime;
         this.endTime = endTime;
         this.comments = comments;
     }
 
-    public int getBookingId() {
-        return bookingId;
+    public int getId() {
+        return id;
     }
 
     public int getCustomerId() {
@@ -34,15 +33,11 @@ public class Booking {
         return classroomId;
     }
 
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public LocalTime getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    public LocalTime getEndTime() {
+    public LocalDateTime getEndTime() {
         return endTime;
     }
 

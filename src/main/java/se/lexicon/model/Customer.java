@@ -1,22 +1,22 @@
-package se.lexicon;
+package se.lexicon.model;
 
 import java.util.List;
 
 class Customer {
-    private final int customerId;
+    private final int id;
     private final String name;
     private final CustomerType type;
     private final String contactInfo;
 
-    public Customer(int customerId, String name, CustomerType type, String contactInfo) {
-        this.customerId = customerId;
+    public Customer(int id, String name, CustomerType type, String contactInfo) {
+        this.id = id;
         this.name = name;
         this.type = type;
         this.contactInfo = contactInfo;
     }
 
-    public int getCustomerId() {
-        return customerId;
+    public int getId() {
+        return id;
     }
 
     public String getName() {

@@ -1,4 +1,4 @@
-package se.lexicon;
+package se.lexicon.db;
 
 import java.io.IOException;
 import java.io.InputStream;

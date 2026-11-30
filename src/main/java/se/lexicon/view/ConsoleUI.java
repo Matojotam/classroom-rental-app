@@ -1,6 +1,4 @@
-package se.lexicon;
-
-import java.util.Scanner;
+package se.lexicon.view;
 
 public class ConsoleUI {
     private BookingSystem bookingSystem;
