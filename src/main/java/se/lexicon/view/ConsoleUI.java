@@ -1,11 +1,13 @@
 package se.lexicon.view;
 
 public class ConsoleUI {
-    private BookingSystem bookingSystem;
+    //private BookingSystem bookingSystem;
 
-    public ConsoleUI(BookingSystem bookingSystem) {
+    /*public ConsoleUI(BookingSystem bookingSystem) {
         this.bookingSystem = bookingSystem;
     }
+
+     */
 
     public void displayMenu() {
         System.out.println("1. Register Customer");

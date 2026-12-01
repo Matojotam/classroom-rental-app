@@ -1,10 +1,12 @@
 package se.lexicon;
 
+import se.lexicon.db.DatabaseManager;
 import se.lexicon.model.Customer;
 import se.lexicon.model.CustomerType;
 import se.lexicon.repository.CustomerRepository;
 import se.lexicon.repository.CustomerRepositoryImpl;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -12,9 +14,11 @@ public class Main {
 
     static void main() {
 
-        CustomerRepository customerRepo = new CustomerRepositoryImpl();
 
         try {
+            Connection connection = DatabaseManager.getMysqlDataSource().getConnection();
+
+            CustomerRepository customerRepo = new CustomerRepositoryImpl(connection);
 
             // =========================
             // CREATE
@@ -22,77 +26,32 @@ public class Main {
 
             Customer newCustomer = new Customer(
                     0,
-                    "John Doe",
+                    "Mehrdad Javan",
                     CustomerType.INDIVIDUAL,
-                    "john@example.com"
+                    "mehrdad.javan@lexicon.se"
             );
 
-            int customerId = customerRepo.save(newCustomer);
+            //int customerId = customerRepo.save(newCustomer);
 
-            System.out.println("Customer created with ID: " + customerId);
-
-
-            // =========================
-            // READ
-            // =========================
+            //System.out.println("Customer created with ID: " + customerId);
 
             Customer retrievedCustomer =
-                    customerRepo.findById(customerId);
+                    customerRepo.findById(4);
+
+
 
             System.out.println("\nRetrieved Customer:");
             System.out.println(retrievedCustomer);
 
+            CustomerRepositoryImpl repository =
+                    new CustomerRepositoryImpl(connection);
 
-            // =========================
-            // READ ALL
-            // =========================
+            List<Customer> customers = repository.findAll();
 
-            List<Customer> allCustomers =
-                    customerRepo.findAll();
-
-            System.out.println("\nAll Customers:");
-
-            for (Customer customer : allCustomers) {
+            for (Customer customer : customers) {
                 System.out.println(customer);
             }
 
-
-            // =========================
-            // UPDATE
-            // =========================
-
-            Customer updatedCustomer = new Customer(
-                    retrievedCustomer.getId(),
-                    retrievedCustomer.getName(),
-                    retrievedCustomer.getType(),
-                    "john_new@example.com"
-            );
-
-            boolean updated =
-                    customerRepo.update(updatedCustomer);
-
-            System.out.println("\nCustomer updated: " + updated);
-
-
-            // =========================
-            // READ AFTER UPDATE
-            // =========================
-
-            Customer customerAfterUpdate =
-                    customerRepo.findById(customerId);
-
-            System.out.println("\nCustomer after update:");
-            System.out.println(customerAfterUpdate);
-
-
-            // =========================
-            // DELETE
-            // =========================
-
-            boolean deleted =
-                    customerRepo.delete(customerId);
-
-            System.out.println("\nCustomer deleted: " + deleted);
 
         } catch (SQLException e) {
 

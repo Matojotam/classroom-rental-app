@@ -9,21 +9,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerRepositoryImpl implements CustomerRepository {
-    private final DatabaseManager dbManager;
+    private final Connection connection;
 
-    public CustomerRepositoryImpl() {
-        this.dbManager = new DatabaseManager();
+
+    public CustomerRepositoryImpl(Connection connection) {
+        this.connection = connection;
     }
 
     @Override
     public int save(Customer customer) {
-        String sql = "INSERT INTO customers (name, type, contact_info) VALUES (?, ?, ?)";
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        String sql = "INSERT INTO Customer (name, type, contact_info) VALUES (?, ?, ?)";
+        try (
+                PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, customer.getName());
             stmt.setString(2, customer.getType().name());
             stmt.setString(3, customer.getContactInfo());
-            stmt.executeUpdate();
+            int affectedRow = stmt.executeUpdate();
+            if (affectedRow >= 1) {
+                ResultSet rs = stmt.getGeneratedKeys();
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -32,14 +39,14 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
     @Override
     public Customer findById(int customerId) {
-        String sql = "SELECT * FROM customers WHERE customer_id = ?";
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        String sql = "SELECT * FROM Customer WHERE id = ?";
+        try (
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, customerId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 return new Customer(
-                        rs.getInt("customer_id"),
+                        rs.getInt("id"),
                         rs.getString("name"),
                         CustomerType.valueOf(rs.getString("type")),
                         rs.getString("contact_info")
@@ -51,16 +58,18 @@ public class CustomerRepositoryImpl implements CustomerRepository {
         return null;
     }
 
+
+    // todo: modify the rest of the methods based on what we have done...
     @Override
     public List<Customer> findAll() {
         List<Customer> customers = new ArrayList<>();
-        String sql = "SELECT * FROM customers";
-        try (Connection conn = dbManager.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+        String sql = "SELECT * FROM Customer";
+        try (
+                Statement stmt = connection.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 customers.add(new Customer(
-                        rs.getInt("customer_id"),
+                        rs.getInt("id"),
                         rs.getString("name"),
                         CustomerType.valueOf(rs.getString("type")),
                         rs.getString("contact_info")
@@ -74,14 +83,19 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
     @Override
     public boolean update(Customer customer) {
-        String sql = "UPDATE customers SET name = ?, type = ?, contact_info = ? WHERE customer_id = ?";
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        String sql = "UPDATE Customer SET name = ?, type = ?, contact_info = ? WHERE id = ?";
+        try (
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, customer.getName());
             stmt.setString(2, customer.getType().name());
             stmt.setString(3, customer.getContactInfo());
             stmt.setInt(4, customer.getId());
-            stmt.executeUpdate();
+
+            int rowsAffected = stmt.executeUpdate();
+
+            return rowsAffected > 0;
+
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -89,11 +103,11 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     }
 
     @Override
-    public boolean delete(int customerId) {
-        String sql = "DELETE FROM customers WHERE customer_id = ?";
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, customerId);
+    public boolean delete(int Id) {
+        String sql = "DELETE FROM Customer WHERE id = ?";
+        try (
+                PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, Id);
             stmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();

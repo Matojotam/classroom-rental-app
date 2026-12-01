@@ -39,4 +39,14 @@ public class Customer {
         // Implementation for retrieving bookings
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", type=" + type +
+                ", contactInfo='" + contactInfo + '\'' +
+                '}';
+    }
 }
