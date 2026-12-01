@@ -103,15 +103,20 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     }
 
     @Override
-    public boolean delete(int Id) {
+    public boolean delete(int id) {
         String sql = "DELETE FROM Customer WHERE id = ?";
-        try (
-                PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setInt(1, Id);
-            stmt.executeUpdate();
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            int rowsAffected = stmt.executeUpdate();
+
+            return rowsAffected > 0;
+
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
-        return false;
     }
 }

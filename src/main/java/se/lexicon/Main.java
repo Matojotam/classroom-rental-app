@@ -40,32 +40,45 @@ public class Main {
 
 
 
-            System.out.println("\nRetrieved Customer:");
-            System.out.println(retrievedCustomer);
+           // System.out.println("\nRetrieved Customer:");
+            //System.out.println(retrievedCustomer);
 
-            CustomerRepositoryImpl repository =
-                    new CustomerRepositoryImpl(connection);
+            //CustomerRepositoryImpl repository =
+              //      new CustomerRepositoryImpl(connection);
 
-            List<Customer> customers = repository.findAll();
+            //List<Customer> customers = repository.findAll();
 
-            for (Customer customer : customers) {
-                System.out.println(customer);
-            }
+            //for (Customer customer : customers) {
+             //   System.out.println(customer);
+            //}
 
-            Customer customerToUpdate = new Customer(
-                    4,
-                    "Mehrdad Updated",
-                    CustomerType.INDIVIDUAL,
-                    "updated@lexicon.se"
-            );
+            //Customer customerToUpdate = new Customer(
+              //      4,
+                //    "Mehrdad Updated",
+                  //  CustomerType.INDIVIDUAL,
+                    //"updated@lexicon.se"
+            //);
 
-            boolean updated = customerRepo.update(customerToUpdate);
+            //boolean updated = customerRepo.update(customerToUpdate);
 
-            System.out.println("\nCustomer updated: " + updated);
+            //System.out.println("\nCustomer updated: " + updated);
 
-            System.out.println("Updated customer:");
-            System.out.println(customerRepo.findById(4));
+            //System.out.println("Updated customer:");
+            //System.out.println(customerRepo.findById(4));
 
+            // =========================
+            // DELETE
+            // =========================
+
+            boolean deleted = customerRepo.delete(4);
+
+            System.out.println("\nCustomer deleted: " + deleted);
+
+            System.out.println("Checking if customer still exists:");
+
+            Customer deletedCustomer = customerRepo.findById(4);
+
+            System.out.println(deletedCustomer);
 
         } catch (SQLException e) {
 
