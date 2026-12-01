@@ -52,6 +52,20 @@ public class Main {
                 System.out.println(customer);
             }
 
+            Customer customerToUpdate = new Customer(
+                    4,
+                    "Mehrdad Updated",
+                    CustomerType.INDIVIDUAL,
+                    "updated@lexicon.se"
+            );
+
+            boolean updated = customerRepo.update(customerToUpdate);
+
+            System.out.println("\nCustomer updated: " + updated);
+
+            System.out.println("Updated customer:");
+            System.out.println(customerRepo.findById(4));
+
 
         } catch (SQLException e) {
 
