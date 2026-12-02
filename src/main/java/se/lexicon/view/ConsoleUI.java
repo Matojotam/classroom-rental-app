@@ -577,8 +577,13 @@ public class ConsoleUI {
         System.out.println("Booking ID: " + booking.getId());
         System.out.println("Customer ID: " + booking.getCustomerId());
         System.out.println("Classroom ID: " + booking.getClassroomId());
-        System.out.println("Start: " + booking.getStartTime());
-        System.out.println("End: " + booking.getEndTime());
+        System.out.println("Start: " +
+                booking.getStartTime().format(
+                        java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+
+        System.out.println("End: " +
+                booking.getEndTime().format(
+                        java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
         System.out.println("Comments: " + booking.getComments());
         System.out.println("--------------------------------");
     }
