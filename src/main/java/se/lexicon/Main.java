@@ -1,8 +1,11 @@
 package se.lexicon;
 
 import se.lexicon.db.DatabaseManager;
+import se.lexicon.model.Classroom;
 import se.lexicon.model.Customer;
 import se.lexicon.model.CustomerType;
+import se.lexicon.repository.ClassroomRepository;
+import se.lexicon.repository.ClassroomRepositoryImpl;
 import se.lexicon.repository.CustomerRepository;
 import se.lexicon.repository.CustomerRepositoryImpl;
 
@@ -12,13 +15,21 @@ import java.util.List;
 
 public class Main {
 
-    static void main() {
-
+    public static void main(String[] args) {
 
         try {
-            Connection connection = DatabaseManager.getMysqlDataSource().getConnection();
+            Connection connection =
+                    DatabaseManager.getMysqlDataSource().getConnection();
 
-            CustomerRepository customerRepo = new CustomerRepositoryImpl(connection);
+
+            // =====================================================
+            // CUSTOMER TESTING
+            // Uncomment this section when you want to test Customer
+            // =====================================================
+
+            /*
+            CustomerRepository customerRepo =
+                    new CustomerRepositoryImpl(connection);
 
             // =========================
             // CREATE
@@ -31,54 +42,177 @@ public class Main {
                     "mehrdad.javan@lexicon.se"
             );
 
-            //int customerId = customerRepo.save(newCustomer);
+            int customerId = customerRepo.save(newCustomer);
 
-            //System.out.println("Customer created with ID: " + customerId);
+            System.out.println("\nCustomer created with ID: " + customerId);
+
+
+            // =========================
+            // FIND BY ID
+            // =========================
 
             Customer retrievedCustomer =
-                    customerRepo.findById(4);
+                    customerRepo.findById(customerId);
+
+            System.out.println("\nRetrieved Customer:");
+            System.out.println(retrievedCustomer);
 
 
+            // =========================
+            // FIND ALL
+            // =========================
 
-           // System.out.println("\nRetrieved Customer:");
-            //System.out.println(retrievedCustomer);
+            List<Customer> customers =
+                    customerRepo.findAll();
 
-            //CustomerRepositoryImpl repository =
-              //      new CustomerRepositoryImpl(connection);
+            System.out.println("\nAll Customers:");
 
-            //List<Customer> customers = repository.findAll();
+            for (Customer customer : customers) {
+                System.out.println(customer);
+            }
 
-            //for (Customer customer : customers) {
-             //   System.out.println(customer);
-            //}
 
-            //Customer customerToUpdate = new Customer(
-              //      4,
-                //    "Mehrdad Updated",
-                  //  CustomerType.INDIVIDUAL,
-                    //"updated@lexicon.se"
-            //);
+            // =========================
+            // UPDATE
+            // =========================
 
-            //boolean updated = customerRepo.update(customerToUpdate);
+            Customer customerToUpdate = new Customer(
+                    customerId,
+                    "Mehrdad Updated",
+                    CustomerType.INDIVIDUAL,
+                    "updated@lexicon.se"
+            );
 
-            //System.out.println("\nCustomer updated: " + updated);
+            boolean updated =
+                    customerRepo.update(customerToUpdate);
 
-            //System.out.println("Updated customer:");
-            //System.out.println(customerRepo.findById(4));
+            System.out.println("\nCustomer updated: " + updated);
+
+            System.out.println("Updated customer:");
+            System.out.println(customerRepo.findById(customerId));
+
 
             // =========================
             // DELETE
             // =========================
 
-            boolean deleted = customerRepo.delete(4);
+            boolean deleted =
+                    customerRepo.delete(customerId);
 
             System.out.println("\nCustomer deleted: " + deleted);
 
             System.out.println("Checking if customer still exists:");
 
-            Customer deletedCustomer = customerRepo.findById(4);
+            Customer deletedCustomer =
+                    customerRepo.findById(customerId);
 
             System.out.println(deletedCustomer);
+            */
+
+
+            // =====================================================
+            // CLASSROOM TESTING
+            // Uncomment this section when you want to test Classroom
+            // =====================================================
+
+
+            ClassroomRepository classroomRepo =
+                    new ClassroomRepositoryImpl(connection);
+
+            // =========================
+            // CREATE
+            // =========================
+
+            Classroom newClassroom = new Classroom(
+                    0,
+                    "Room D404",
+                    25,
+                    "Projector, Whiteboard, WiFi",
+                    true
+            );
+
+            int classroomId =
+                    classroomRepo.save(newClassroom);
+
+            System.out.println("\nClassroom created with ID: " + classroomId);
+
+
+            // =========================
+            // FIND BY ID
+            // =========================
+
+            Classroom retrievedClassroom =
+                    classroomRepo.findById(classroomId);
+
+            System.out.println("\nRetrieved Classroom:");
+            if (retrievedClassroom != null) {
+                System.out.println("Name: " + retrievedClassroom.getName());
+                System.out.println("Capacity: " + retrievedClassroom.getCapacity());
+                System.out.println("Equipment: " + retrievedClassroom.getEquipment());
+                System.out.println("Is Accessible: " + retrievedClassroom.isAccessible());
+            } else {
+                System.out.println("No classroom found with ID: " + classroomId);
+            }
+
+
+            // =========================
+            // FIND ALL
+            // =========================
+
+            List<Classroom> classrooms = classroomRepo.findAll();
+
+            System.out.println("\nAll Classrooms:");
+
+            for (Classroom classroom : classrooms) {
+                System.out.println("-------------------------");
+                System.out.println("ID: " + classroom.getId());
+                System.out.println("Name: " + classroom.getName());
+                System.out.println("Capacity: " + classroom.getCapacity());
+                System.out.println("Equipment: " + classroom.getEquipment());
+                System.out.println("Is Accessible: " + classroom.isAccessible());
+            }
+
+            System.out.println("-------------------------");
+
+
+            // =========================
+            // UPDATE
+            // =========================
+
+            Classroom classroomToUpdate = new Classroom(
+                    classroomId,
+                    "Room D404 Updated",
+                    30,
+                    "Projector, Whiteboard, WiFi, Computers",
+                    true
+            );
+
+            boolean updated =
+                    classroomRepo.update(classroomToUpdate);
+
+            System.out.println("\nClassroom updated: " + updated);
+
+            System.out.println("Updated classroom:");
+            System.out.println(classroomRepo.findById(classroomId));
+
+
+            // =========================
+            // DELETE
+            // =========================
+
+            boolean deleted =
+                    classroomRepo.delete(classroomId);
+
+            System.out.println("\nClassroom deleted: " + deleted);
+
+            System.out.println("Checking if classroom still exists:");
+
+            Classroom deletedClassroom =
+                    classroomRepo.findById(classroomId);
+
+            System.out.println(deletedClassroom);
+
+
 
         } catch (SQLException e) {
 
