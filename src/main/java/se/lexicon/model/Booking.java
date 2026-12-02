@@ -44,8 +44,11 @@ public class Booking {
     }
 
     public boolean validate() {
-        // Implementation for validation
-        return true;
+        return customerId > 0
+                && classroomId > 0
+                && startTime != null
+                && endTime != null
+                && startTime.isBefore(endTime);
     }
 
     public boolean hasConflict() {
