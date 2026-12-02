@@ -1,8 +1,6 @@
 package se.lexicon.model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 public class Booking {
     private final int id;
