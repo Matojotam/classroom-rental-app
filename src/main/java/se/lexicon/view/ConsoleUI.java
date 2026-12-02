@@ -347,6 +347,7 @@ public class ConsoleUI {
     }
 
 
+
     private void searchAvailableClassrooms() throws SQLException {
 
         System.out.println("\n--- Search Available Classrooms ---");
@@ -376,52 +377,44 @@ public class ConsoleUI {
 
         List<Classroom> classrooms = classroomRepo.findAll();
 
-        boolean found = false;
+        List<Classroom> availableClassrooms = classrooms.stream()
 
-        for (Classroom classroom : classrooms) {
+                .filter(classroom ->
+                        classroom.getCapacity() >= minCapacity)
 
-            if (classroom.getCapacity() < minCapacity) {
-                continue;
-            }
+                .filter(classroom ->
+                        requiredEquipment.isBlank()
+                                || (classroom.getEquipment() != null
+                                && classroom.getEquipment().toLowerCase()
+                                .contains(requiredEquipment.toLowerCase())))
 
-            if (!requiredEquipment.isBlank()
-                    && (classroom.getEquipment() == null
-                    || !classroom.getEquipment().toLowerCase()
-                    .contains(requiredEquipment.toLowerCase()))) {
-                continue;
-            }
+                .filter(classroom ->
+                        !accessibilityRequired || classroom.isAccessible())
 
-            if (accessibilityRequired && !classroom.isAccessible()) {
-                continue;
-            }
+                .filter(classroom -> {
+                    try {
+                        List<Booking> bookings =
+                                bookingRepo.findByRoom(classroom.getId());
 
-            List<Booking> bookings =
-                    bookingRepo.findByRoom(classroom.getId());
+                        return bookings.stream().noneMatch(booking ->
+                                booking.getStartTime().isBefore(endTime)
+                                        && booking.getEndTime().isAfter(startTime));
 
-            boolean available = true;
+                    } catch (SQLException e) {
+                        throw new RuntimeException(e);
+                    }
+                })
+                .toList();
 
-            for (Booking booking : bookings) {
-
-                boolean overlaps =
-                        booking.getStartTime().isBefore(endTime)
-                                && booking.getEndTime().isAfter(startTime);
-
-                if (overlaps) {
-                    available = false;
-                    break;
-                }
-            }
-
-            if (available) {
-                printClassroom(classroom);
-                found = true;
-            }
-        }
-
-        if (!found) {
+        if (availableClassrooms.isEmpty()) {
             System.out.println("No available classrooms match your requirements.");
+        } else {
+            System.out.println("\nAvailable classrooms:");
+
+            availableClassrooms.forEach(this::printClassroom);
         }
     }
+
 
     private void createBooking() throws SQLException {
 
