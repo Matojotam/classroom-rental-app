@@ -51,8 +51,4 @@ public class Booking {
                 && startTime.isBefore(endTime);
     }
 
-    public boolean hasConflict() {
-        // Implementation for conflict checking
-        return false;
-    }
 }
