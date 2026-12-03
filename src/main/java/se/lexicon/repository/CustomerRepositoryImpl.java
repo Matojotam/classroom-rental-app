@@ -1,7 +1,6 @@
 package se.lexicon.repository;
 
 import se.lexicon.model.Customer;
-import se.lexicon.db.DatabaseManager;
 import se.lexicon.model.CustomerType;
 
 import java.sql.*;
@@ -59,7 +58,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     }
 
 
-    // todo: modify the rest of the methods based on what we have done...
+
     @Override
     public List<Customer> findAll() {
         List<Customer> customers = new ArrayList<>();
